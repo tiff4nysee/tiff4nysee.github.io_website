@@ -69,12 +69,39 @@
     </nav>
     
 <div class="video-wrapper">
-    <iframe
-        src="https://www.youtube.com/embed/pdlXl-Akprg?autoplay=1&mute=1&loop=1&playlist=pdlXl-Akprg&controls=0&playsinline=1"
-        title="Home page video"
-        allow="autoplay; encrypted-media; picture-in-picture"
-        allowfullscreen>
-    </iframe>
+<iframe
+    id="backgroundVideo"
+    title="Background video"
+    allow="autoplay; encrypted-media; picture-in-picture"
+    allowfullscreen>
+</iframe>
+
+<script>
+    const dayVideoId = "https://youtu.be/pdlXl-Akprg";
+    const nightVideoId = "https://youtu.be/tcwIfNxWMoA";
+    const videoFrame = document.getElementById("backgroundVideo");
+    let currentVideoId = "";
+
+    function updateBackgroundVideo() {
+        const hourPart = new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/Los_Angeles",
+            hour: "2-digit",
+            hourCycle: "h23"
+        }).formatToParts(new Date()).find(part => part.type === "hour");
+
+        const hour = Number(hourPart.value);
+        const videoId = hour >= 6 && hour < 18 ? dayVideoId : nightVideoId;
+
+        if (videoId !== currentVideoId) {
+            currentVideoId = videoId;
+            videoFrame.src =
+                `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&playsinline=1`;
+        }
+    }
+
+    updateBackgroundVideo();
+    setInterval(updateBackgroundVideo, 60 * 1000);
+</script>
 </div>
     
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
